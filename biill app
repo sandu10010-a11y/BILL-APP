@@ -1,0 +1,82 @@
+from tkinter import *
+window = Tk()
+
+window.title("Bill app")
+window.minsize(300, 300)
+window.resizable(False, False)
+
+def change():
+    p1 = float(e2.get())
+    p2 = float(e3.get())
+    p3 = p1*p2
+    a1.config(text = f"{p3}")
+
+    p4 = float(e4.get())
+    p5 = p3*p4/100
+    p6 = p3+p5
+    t1.config(text = f"{p6}")
+
+def save():
+    p = e1.get()
+    p1 = float(e2.get())
+    p2 = float(e3.get())
+    p3 = p1 * p2
+    a1.config(text=f"{p3}")
+
+    p4 = float(e4.get())
+    p5 = p3 * p4 / 100
+    p6 = p3 + p5
+    t1.config(text=f"{p6}")
+
+    with open("bill.txt","a") as f:
+        f.write(f"{p} | {p1} | {p2} | {p3} |{p4} | {p5} | {p6}\n")
+        e1.delete(0, "end")
+        e2.delete(0, "end")
+        e3.delete(0, "end")
+        a1.config(text=f"{0}")
+        e4.delete(0, "end")
+        t1.config(text=f"{0}")
+
+#Components
+item = Label(text = "Item", font = ("calibri", 12))
+item.place(x = 0, y = 0)
+
+e1 = Entry(width = 25)
+e1.place(x = 90, y = 0)
+
+quantity = Label(text = "Quantity", font = ("calibri", 12))
+quantity.place(x = 0, y = 30)
+
+e2 = Entry(width = 25)
+e2.place(x = 90, y = 30)
+
+rate = Label(text = "Rate", font = ("calibri", 12))
+rate.place(x = 0, y = 60)
+
+e3 = Entry(width = 25)
+e3.place(x = 90, y = 60)
+
+amt = Label(text = "Amount", font = ("calibri", 12))
+amt.place(x = 0, y = 90)
+
+a1 = Label(text = "0", font = ("calibri", 12))
+a1.place(x = 90, y = 90)
+
+gst = Label(text = "GST", font = ("calibri", 12))
+gst.place(x = 0, y = 120)
+
+e4 = Entry(width = 25)
+e4.place(x = 90, y = 120)
+
+total = Label(text = "Total", font = ("calibri", 12))
+total.place(x = 0, y = 150)
+
+t1 = Label(text = "0", font = ("calibri", 12))
+t1.place(x = 90, y = 150)
+
+calculate = Button(text = "Calculate", font = ("calibri", 12),width = 25, command = change )
+calculate.place(x = 40, y = 180)
+
+save = Button(text = "Save", font = ("calibri", 12),width = 25,command = save)
+save.place(x = 40, y = 215)
+window.mainloop()
